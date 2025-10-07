@@ -1,0 +1,64 @@
+:host {
+  /* Establece fondo personalizado */
+  --ion-background-color: #F4E9C8;
+  --ion-text-color: #4E2E1F;
+
+  ion-content {
+    --background: #F4E9C8;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 30px;
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-color: #C18E5C;
+    --highlight-color-focused: #A06B44;
+
+    ion-label {
+      color: #4E2E1F;
+      font-weight: 500;
+    }
+
+    ion-input {
+      color: #4E2E1F;
+    }
+  }
+
+  ion-button {
+    --border-radius: 8px;
+    font-weight: 600;
+
+    &:not([fill="clear"]) {
+      --background: #A06B44;
+      --color: white;
+    }
+
+    &[fill="clear"] {
+      --color: #4E2E1F;
+    }
+  }
+
+  .logo-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+
+    img {
+      width: 100px;
+      height: auto;
+    }
+  }
+}
+
+.custom-loading {
+  --background: rgba(255, 255, 255, 0.8); /* fondo semi-transparente */
+  backdrop-filter: blur(5px); /* desenfoque */
+  color: #000; /* texto en negro */
+  font-weight: bold;
+}
+

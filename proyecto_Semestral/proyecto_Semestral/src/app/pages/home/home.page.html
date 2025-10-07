@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/carrito']">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="contadorCarrito > 0">{{ contadorCarrito }}</ion-badge>
+      </ion-button>
+
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card class="perfil-card">
+    <ion-item lines="none">
+      <ion-avatar slot="start">
+        <img src="assets/avatar.png" alt="Avatar">
+      </ion-avatar>
+      <ion-label>
+        <h2>Bienvenido</h2>
+        <p>{{ usuarioActivo }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let cafe of cafes">
+        <ion-card class="cafe-card">
+          <img [src]="cafe.imagen" [alt]="cafe.nombre" (click)="toggleCard(cafe)">
+          <ion-card-header>
+            <ion-card-title>{{ cafe.nombre }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-button expand="block" color="primary" (click)="agregarAlCarrito(cafe)">
+              Agregar al carrito
+            </ion-button>
+
+            <div *ngIf="cafe.abierto" class="detalle-cafe">
+              <p>{{ cafe.descripcion }}</p>
+              <ul>
+                <li *ngFor="let ing of cafe.ingredientes">- {{ ing }}</li>
+              </ul>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

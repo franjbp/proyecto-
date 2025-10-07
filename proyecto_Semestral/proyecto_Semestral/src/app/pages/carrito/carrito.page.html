@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="carrito.length > 0; else vacio">
+    <ion-item *ngFor="let item of carrito; let i = index">
+      <ion-thumbnail slot="start">
+        <img [src]="item.imagen" [alt]="item.nombre">
+      </ion-thumbnail>
+      <ion-label>{{ item.nombre }}</ion-label>
+      <ion-button color="danger" (click)="eliminar(i)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #vacio>
+    <p>Tu carrito está vacío ☕</p>
+  </ng-template>
+
+  <ion-button expand="block" color="warning" *ngIf="carrito.length > 0" (click)="limpiar()">
+    Vaciar carrito
+  </ion-button>
+</ion-content>

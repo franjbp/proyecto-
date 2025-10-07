@@ -1,0 +1,7 @@
+{
+  "name": "proyecto_Semestral",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
